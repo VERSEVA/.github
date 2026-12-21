@@ -1,0 +1,36 @@
+# Dependencies and build outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+target/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets (commit .env.example only)
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Vendor-specific AI / IDE configs (banned in git; use AGENTS.md and .agents/)
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.windsurfrules
+claude-ready.md
+.claude/
+.cursor/
+.codex/
+.gemini/
+
+# Local ticket worktrees and verification captures
+.worktrees/
+.verify/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.log

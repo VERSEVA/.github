@@ -1,20 +1,48 @@
-<!-- Keep this short. Delete any line that does not apply. -->
+<!--
+Title: Conventional Commits, `type(scope): subject`, imperative, no trailing period.
+Example: feat(billing): enforce idempotency key on invoice webhook
+Evidence is pinned to the head SHA. Re-run and update this block on every new push.
+Use descriptive role titles (Code Reviewer, Security Specialist, QA Verifier), never persona nicknames.
+No walls of text and no em dashes.
+-->
 
-**What this changes**
+## Why
+<!-- 1 to 3 sentences: the problem and the approach. -->
 
-<!-- One or two sentences. If it fixes an issue, write "Fixes #123". -->
+Ticket: Closes #<n>
+Spec: <link to spec or issue section>
 
-**Why**
+## Summary
+<!-- Smallest structural view that makes the change clear: file tree, data flow, or state table. -->
 
-<!-- The problem this solves. Skip if the linked issue already says it. -->
+## Scope
+<!-- What this PR covers and what is deferred to follow-up tickets. -->
 
-**How it was verified**
+## Evidence
+Head SHA: `<sha>`
+- Single check: `<command, e.g. npm run check>` exit `<0 | N>`
+- Verify (`docs/verify/README.md`): `<target URL or local prod build>` : `<PASS | FAIL | BLOCKED>`, journeys: `<list>`
+- Before: `<screenshot link / failing test>`
+- After: `<screenshot link / passing test>`
+- Not verified: `<what and why, or "nothing">`
+- Reviews:
+  - Code Reviewer: `<SHIP | findings>`, model family `<family>`, at `<sha>`
+  - Security Specialist: `<SHIP | findings | not applicable>`, at `<sha>`
 
-<!-- The command you ran and what it printed. "Tests pass" without the run is not verification. -->
+## Concurrency check
+<!-- Required when booking, claiming, allocating, reserving, deducting stock/credits, numbering documents, or taking payment. Otherwise write "not applicable". -->
+Path: `<path | not applicable>`
+Mechanism: `<row lock | atomic conditional update | unique/exclusion constraint | serializable tx | idempotency key>`
+Parallel-request test: `<test path or "not applicable">`
 
----
+## Merge risk
+**Door:** `two-way` | `one-way`
+**Blast radius:** `<low | medium | high>: <affected surface and why it is safe>`
+**Migrations / production writes:** `none` | `<migration files + rollback plan>`
+**New env vars (names only):** `none` | `<VAR_NAME_1, VAR_NAME_2>`
 
-- [ ] Tests cover the change (a bug fix has a test that fails without it)
-- [ ] `npm test` passes locally
-- [ ] No new runtime dependency, or the PR explains why one is warranted
-- [ ] Docs updated if behavior or flags changed
+## Decisions made without asking
+<!-- Reversible calls made inside the approved spec, one bullet each. Write "none" if none. -->
+
+## Skips
+<!-- Any workflow step skipped, as `skip: <step>: <reason>`. Write "none" if every step ran. -->
